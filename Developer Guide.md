@@ -42,3 +42,38 @@ Converge is deployed by copying the converge.ear file from the converge-ear proj
 cd CONVERGE_HOME
 cp modules/converge-ear/target/converge.ear GLASSFISH_HOME/domains/domain1/autodeploy
 ```
+
+## Version Control
+
+Converge is versioned in a Git repository hosted by GitHub: https://github.com/getconverge/converge-1.x
+
+We strive for the principle of Continuous Delivery thereby always having releasable code in the master branch and avoiding feature branches. To achieve Continuous Delivery we use developing patterns such as [Feature Toggle](http://martinfowler.com/bliki/FeatureToggle.html) and [Branch by Abstraction](http://martinfowler.com/bliki/BranchByAbstraction.html). All commits must be atomic and never break the master branch. To achieve Continuous Delivery the majority of the code base must be covered by automated unit and/or acceptance tests.
+The master branch is integrated by the Converge [Jenkins server](http://ci.getconverge.com/) upon every commit to the Git repository.
+
+## Conventions
+
+### Database
+
+MySQL is the backend database used for the application. Follow the conventions below when working with MySQL.
+
+#### Engine and charset
+
+The storage engine should always be MyISAM and the database and table character sets should always be UTF8.
+
+#### Database
+
+Databases must be named using the project code (converge). If more than one database is required prefix the name with `converge_` followed by a purposeful name. Create databases using the following command:
+`CREATE DATABASE converge DEFAULT CHARSET UTF8;`
+
+#### Tables
+
+All tables must be UTF8 encoded. table name should be lowercase with underscore used for separation of words. The name of the table should be singular noun. Create tables using the following command:
+`CREATE TABLE user_account;`
+
+#### Versioning
+
+Table alterations should be stored in a file with the name of the database followed by the version of the database to upgrade, the target version, an optional text about the upgrade and finally `sql` as the extension. The version number follows the semantic versioning scheme `major_version.minor_version.revision_version`, e.g. `converge_3.0.0_3.0.1_added_index.sql`
+
+The initial file is named `converge_baseline.sql`
+
+All versions should be saved in the same directory (`/src/main/resources/setup/mysql`). It must be possible to execute the files sequentially to upgrade to a new version.
