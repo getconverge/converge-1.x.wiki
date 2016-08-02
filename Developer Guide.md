@@ -51,7 +51,7 @@ The master branch is integrated by the Converge [Jenkins server](http://ci.getco
 
 ## Conventions
 
-### Database
+### Database Conventions
 
 MySQL is the backend database used for the application. Follow the conventions below when working with MySQL.
 
@@ -76,3 +76,14 @@ Table alterations should be stored in a file with the name of the database follo
 The initial file is named `converge_baseline.sql`
 
 All versions should be saved in the same directory (`/src/main/resources/setup/mysql`). It must be possible to execute the files sequentially to upgrade to a new version.
+
+
+### Java Conventions
+
+#### Code Convention
+
+The [Oracle Java Code Convention](http://www.oracle.com/technetwork/java/codeconv-138413.html) must be followed in structuring the Java code.
+
+#### Embedded Documentation Convention
+
+Embedded documentation must follow the [Oracle JavaDoc Convention](http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html).
