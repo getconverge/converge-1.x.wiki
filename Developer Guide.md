@@ -1,5 +1,3 @@
-# Developer Guide
-
 The purpose of the Developer Guide is to communicate the tools, conventions and methodologies used for development of Converge.
 
 ## Getting Started as a Developer
