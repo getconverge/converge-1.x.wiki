@@ -87,3 +87,15 @@ The [Oracle Java Code Convention](http://www.oracle.com/technetwork/java/codecon
 #### Embedded Documentation Convention
 
 Embedded documentation must follow the [Oracle JavaDoc Convention](http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html).
+
+### Logging Conventions
+
+#### Support Logging
+
+Support logging is used by support staff, system administrators and operators to diagnose a failure or monitor the progress of a running system. Support logging levels are `SEVERE`, `WARNING`, `INFO` and `CONFIG`.
+
+#### Diagnostic Logging
+
+Diagnostic logging is used by developers to trace and debug issues. Diagnostic logging should not be enabled in production environments. Diagnostic logging levels are `FINE`, `FINER`, and `FINEST`.
+
+As a rule of thumb stack traces should always be logged at the `FINEST` level.
