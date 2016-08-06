@@ -2,6 +2,8 @@ This page describes how to initially configure a provisioned environment.
 
 ## Glassfish Configuration
 
+To enter these configurations make sure that GlassFish is running, e.g.  `./asadmin start-domain domain1`
+
 ### Security Realm
 
 ```
