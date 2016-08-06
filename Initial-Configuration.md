@@ -2,7 +2,11 @@ This page describes how to initially configure a provisioned environment.
 
 ## Glassfish Configuration
 
-To enter these configurations make sure that GlassFish is running, e.g.  `./asadmin start-domain domain1`
+### Start GlassFish
+
+```
+GLASSFISH_HOME/bin/asadmin start-domain domain1
+```
 
 ### Security Realm
 
@@ -50,3 +54,24 @@ asadmin create-jvm-options "-XX\:MaxPermSize=500m"
 ```
 asadmin set server-config.http-service.virtual-server.server.property.sso-enabled="true"
 ```
+
+### Restart GlassFish
+
+```
+GLASSFISH_HOME/bin/asadmin stop-domain domain1
+GLASSFISH_HOME/bin/asadmin start-domain domain1
+```
+
+## Apache Solr (Search Engine)
+
+### Step 1) Copy the Solr configuration files to the Glassfish server specified in the JVM Options above
+
+From the Converge source repository, copy the contents of `src/main/resources/solr` to `GLASSFISH_HOME/domains/domain1/solr/home`
+
+### Step 2) Deploy Solr on Glassfish
+
+From the Converge source repository, copy the file `src/main/resources/vendor/apache-solr-1.4.1.war` to `GLASSFISH_HOME/domains/domain1/autodeploy`
+
+Solr should now deploy on Glassfish and use the configurations copied in step 1.
+
+ 
