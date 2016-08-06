@@ -33,6 +33,8 @@ a2enmod proxy_http
 
 ## GlassFish
 
+If the below version doesn't work for your operating system, you can find another version on this page: https://glassfish.java.net/downloads/v2.1.1-final.html
+
 ```
 wget http://download.java.net/javaee5/v2.1.1_branch/promoted/Linux/glassfish-installer-v2.1.1-b31g-linux.jar
 java -Xmx256m -jar glassfish-installer-v2.1.1-b31g-linux.jar
