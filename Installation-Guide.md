@@ -7,9 +7,10 @@
 * MySQL server for storing data
 * (Optional) Mail server for sending e-mail
 
-## Configuring Glassfish
+## Installing Glassfish
 
-### Start GlassFish
+1. Download and install Glassfish v2.1.2 from http://glassfish.java.net/downloads/v2.1.1-final.html (installation directory will be referred to as %GLASSFISH_HOME%)
+2. After installation start the GlassFish server
 
 ```
 GLASSFISH_HOME/bin/asadmin start-domain domain1
@@ -91,16 +92,12 @@ GLASSFISH_HOME/bin/asadmin stop-domain domain1
 GLASSFISH_HOME/bin/asadmin start-domain domain1
 ```
 
-## Apache Solr (Search Engine)
+## Installing Converge
 
-### Step 1) Copy the Solr configuration files to the Glassfish server specified in the JVM Options above
-
-From the Converge source repository, copy the contents of `src/main/resources/solr` to `GLASSFISH_HOME/domains/domain1/solr/home`
-
-### Step 2) Deploy Solr on Glassfish
-
-From the Converge source repository, copy the file `src/main/resources/vendor/apache-solr-1.4.1.war` to `GLASSFISH_HOME/domains/domain1/autodeploy`
-
-Solr should now deploy on Glassfish and use the configurations copied in step 1.
+1. Create a home (working) directory for Converge, e.g. `/home/converge/converge` (referred to from here as `%CONVERGE_HOME%`)
+2. Copy the contents of [`src/main/resources/solr`](https://github.com/getconverge/converge-1.x/tree/master/src/main/resources) to `%CONVERGE_HOME%/solr/`
+3. Deploy Solr on Glassfish by copying [apache-solr.1.4.1.war](apache-solr-1.4.1.war) to `%GLASSFISH_HOME%/domains/domain1/autodeploy`
+4. Execute the [Converge database script](https://github.com/getconverge/converge-1.x/blob/master/src/main/resources/sql/converge_baseline.sql) on the converge database
+4. Deploy Converge by getting a copy of the latest `converge.ear` version from http://mvn.getconverge.com/dk/i2m/converge/converge-ear/ to `%GLASSFISH_HOME%/domains/domain1/autodeploy`
 
  
