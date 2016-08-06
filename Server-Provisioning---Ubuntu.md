@@ -71,3 +71,7 @@ Do you want to enable Start TLS? no
 Do you want to start the server when the configuration is completed? yes
 What would you like to do? 1) Setup the server with the parameters above
 ```
+
+## What's next?
+
+[Next step you must configure the installed software.](Initial Configuration)
